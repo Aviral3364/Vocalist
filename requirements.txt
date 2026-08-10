@@ -11,3 +11,4 @@ langchain-google-vertexai==0.0.3
 google-adk\npython-dotenv
 google-cloud-aiplatform\nuuid7
 duckduckgo-search\nrequests\nbeautifulsoup4
+pytest\nhttpx

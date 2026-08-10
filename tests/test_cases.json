@@ -1,0 +1,92 @@
+[
+  {
+    "id": "tc-01",
+    "topic": "The importance of AI agents in modern software engineering.",
+    "style_profile": {
+      "tone": "highly technical, authoritative, and direct",
+      "vocabulary_preferences": ["orchestration", "latency", "deterministic"]
+    },
+    "expected_criteria": "Must sound like a senior principal engineer. Should avoid fluff, focus on system architecture, and naturally incorporate the preferred vocabulary."
+  },
+  {
+    "id": "tc-02",
+    "topic": "I just ran my first marathon and learned a lot about resilience.",
+    "style_profile": {
+      "tone": "inspirational, vulnerable, story-driven",
+      "vocabulary_preferences": ["grit", "journey", "milestone"]
+    },
+    "expected_criteria": "Should feel personal and emotional. Must tell a story about overcoming a hurdle and connect it to professional growth."
+  },
+  {
+    "id": "tc-03",
+    "topic": "Why remote work is here to stay, despite return-to-office mandates.",
+    "style_profile": {
+      "tone": "analytical, data-driven, slightly contrarian",
+      "vocabulary_preferences": ["asynchronous", "retention", "metrics"]
+    },
+    "expected_criteria": "Must sound like an HR or Ops leader using data to back up arguments. Should challenge the status quo without being overly aggressive."
+  },
+  {
+    "id": "tc-04",
+    "topic": "How to handle failure as a startup founder.",
+    "style_profile": {
+      "tone": "humble, reflective, mentorship-focused",
+      "vocabulary_preferences": ["pivot", "runway", "resilience"]
+    },
+    "expected_criteria": "Must read like advice from an experienced founder to a junior entrepreneur. Needs to be authentic and avoid toxic positivity."
+  },
+  {
+    "id": "tc-05",
+    "topic": "My thoughts on the new Apple Vision Pro release.",
+    "style_profile": {
+      "tone": "enthusiastic, visionary, tech-forward",
+      "vocabulary_preferences": ["spatial computing", "paradigm shift", "ecosystem"]
+    },
+    "expected_criteria": "Should capture excitement about future possibilities in UX and hardware. The tone should be highly energetic."
+  },
+  {
+    "id": "tc-06",
+    "topic": "The importance of mental health in high-stress finance jobs.",
+    "style_profile": {
+      "tone": "empathetic, serious, advocating",
+      "vocabulary_preferences": ["burnout", "boundaries", "sustainable"]
+    },
+    "expected_criteria": "Must treat the subject with gravity. Should advocate for systemic changes in workplace culture rather than just 'doing yoga'."
+  },
+  {
+    "id": "tc-07",
+    "topic": "Why Python is still the king of data science in 2026.",
+    "style_profile": {
+      "tone": "pragmatic, experienced, slightly humorous",
+      "vocabulary_preferences": ["ecosystem", "legacy", "syntax"]
+    },
+    "expected_criteria": "Should sound like a veteran developer who has seen trends come and go. A bit of dry humor is expected."
+  },
+  {
+    "id": "tc-08",
+    "topic": "Announcing our company's Series B funding round of $20M.",
+    "style_profile": {
+      "tone": "celebratory, team-oriented, forward-looking",
+      "vocabulary_preferences": ["momentum", "scale", "mission"]
+    },
+    "expected_criteria": "Must focus heavily on thanking the team and investors, projecting confidence for the next phase of growth."
+  },
+  {
+    "id": "tc-09",
+    "topic": "The hidden costs of technical debt.",
+    "style_profile": {
+      "tone": "cautionary, educational, structured",
+      "vocabulary_preferences": ["refactoring", "compound interest", "velocity"]
+    },
+    "expected_criteria": "Should be structured as a mini-lesson. Must use bullet points and clear analogies to explain technical concepts to a broader audience."
+  },
+  {
+    "id": "tc-10",
+    "topic": "A controversial take: Meetings are mostly a waste of time.",
+    "style_profile": {
+      "tone": "provocative, bold, actionable",
+      "vocabulary_preferences": ["agenda", "asynchronous", "bloat"]
+    },
+    "expected_criteria": "Must start with a strong, potentially polarizing hook. Should offer immediate, actionable alternatives to traditional meetings."
+  }
+]
