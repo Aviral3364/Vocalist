@@ -1,0 +1,12 @@
+fastapi==0.103.1
+uvicorn==0.23.2
+pydantic==2.3.0
+google-cloud-secret-manager==2.16.2
+google-cloud-dlp==3.12.2
+google-cloud-firestore==2.11.1
+google-cloud-pubsub==2.18.2
+google-cloud-aiplatform==1.32.0 # Vertex AI
+langchain==0.0.300
+langchain-google-vertexai==0.0.3
+google-adk\npython-dotenv
+google-cloud-aiplatform\nuuid7
