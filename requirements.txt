@@ -12,3 +12,9 @@ google-adk\npython-dotenv
 google-cloud-aiplatform\nuuid7
 duckduckgo-search\nrequests\nbeautifulsoup4
 pytest\nhttpx
+
+python-json-logger
+opentelemetry-api
+opentelemetry-sdk
+opentelemetry-instrumentation-fastapi
+opentelemetry-exporter-gcp-trace

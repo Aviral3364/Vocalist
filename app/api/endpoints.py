@@ -8,6 +8,8 @@ from app.agents.coordinator import CoordinatorAgent
 from app.services.async_tasks import trigger_ingestion
 from app.services.memory import memory_bank
 from app.core.hitl import approve_and_publish
+from app.core.security import sanitize_content
+from app.core.observability import log_intent_outcome
 
 logger = logging.getLogger(__name__)
 router = APIRouter()
@@ -67,15 +69,23 @@ async def generate_draft(request: GenerateDraftRequest, background_tasks: Backgr
     draft_id = str(uuid.uuid4())
     
     try:
-        # 1. Fetch style profile for the drafter
+        # 1. PII Redaction Pipeline: Scrub the user's requested topic BEFORE passing to LLM
+        safe_topic = sanitize_content(request.topic)
+        
+        # 2. Fetch style profile for the drafter
         style_profile = await memory_bank.get_user_style(request.user_id)
         
-        # 2. Run the multi-agent drafting loop
-        # Note: If this takes too long for a standard HTTP request, 
-        # it should be moved to a BackgroundTask.
-        draft_content = await coordinator.generate_and_refine(request.topic, style_profile)
+        # 3. Run the multi-agent drafting loop
+        draft_content = await coordinator.generate_and_refine(safe_topic, style_profile)
         
-        # 3. Save to Firestore (Mocked for now)
+        # 4. Observability: Explicit Intent-Outcome Capture Log
+        log_intent_outcome(
+            user_id=request.user_id,
+            intent=safe_topic,
+            outcome=draft_content
+        )
+        
+        # 5. Save to Firestore (Mocked for now)
         # db.collection("drafts").document(draft_id).set({"user_id": request.user_id, "content": draft_content, "status": "PENDING"})
         
         return DraftResponse(
