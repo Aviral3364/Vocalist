@@ -1,20 +1,20 @@
 import requests
 from bs4 import BeautifulSoup
+from pydantic import BaseModel, Field
 import logging
 
 logger = logging.getLogger(__name__)
 
-def scrape_url(url: str) -> str:
+class ScraperInput(BaseModel):
+    """Explicit JSON schema for the scrape_url tool."""
+    url: str = Field(..., description="The fully qualified URL of the web page to scrape (e.g., 'https://example.com/article-name').")
+
+def scrape_url(input_data: ScraperInput) -> str:
     """
     Scrapes and reads the text content of a given URL.
     Use this tool when the user provides a link and asks you to summarize, react to, or write a post about it.
-    
-    Args:
-        url (str): The fully qualified URL of the web page to scrape (e.g., 'https://example.com/article-name').
-        
-    Returns:
-        str: The extracted text content from the webpage, or explicit instructions on how to proceed if scraping fails.
     """
+    url = input_data.url
     logger.info(f"Tool executed: scrape_url for URL '{url}'")
     
     if not url or not url.startswith("http"):

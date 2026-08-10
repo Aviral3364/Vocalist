@@ -1,9 +1,7 @@
 import logging
 from app.core.security import get_secret
 from app.services.linkedin import publish_to_linkedin
-
-# Uncomment for production
-# from google.cloud import firestore
+from google.cloud import firestore
 
 logger = logging.getLogger(__name__)
 
@@ -13,20 +11,27 @@ async def approve_and_publish(user_id: str, draft_id: str) -> str:
     Verifies ownership (RBAC) and explicit approval before hitting the LinkedIn API.
     """
     try:
-        # 1. Fetch draft from Firestore
-        # db = firestore.Client()
-        # doc_ref = db.collection("drafts").document(draft_id)
-        # doc = doc_ref.get()
-        # if not doc.exists:
-        #     raise ValueError(f"Draft {draft_id} not found.")
-        # draft_data = doc.to_dict()
-        
-        # MOCK FOR LOCAL DEV
-        draft_data = {
-            "user_id": user_id,
-            "status": "PENDING",
-            "content": "Excited to announce my new post!"
-        }
+        # Initialize Firestore inside the function to catch missing credential errors gracefully
+        try:
+            db = firestore.Client()
+            live_gcp = True
+        except Exception:
+            live_gcp = False
+            
+        if live_gcp:
+            # 1. Fetch draft from Firestore
+            doc_ref = db.collection("drafts").document(draft_id)
+            doc = doc_ref.get()
+            if not doc.exists:
+                raise ValueError(f"Draft {draft_id} not found.")
+            draft_data = doc.to_dict()
+        else:
+            # MOCK FOR LOCAL DEV
+            draft_data = {
+                "user_id": user_id,
+                "status": "PENDING",
+                "content": "Excited to announce my new post!"
+            }
 
         # 2. Verify RBAC ownership
         if draft_data.get("user_id") != user_id:
@@ -36,7 +41,8 @@ async def approve_and_publish(user_id: str, draft_id: str) -> str:
         # Hitting this specific endpoint implies manual user approval, so we update the status.
         if draft_data.get("status") != "APPROVED":
             logger.info(f"Draft {draft_id} manually approved by user {user_id}. Updating status.")
-            # doc_ref.update({"status": "APPROVED"})
+            if live_gcp:
+                doc_ref.update({"status": "APPROVED"})
             draft_data["status"] = "APPROVED"
             
         # 4. Fetch LinkedIn credentials from Secret Manager

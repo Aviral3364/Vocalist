@@ -1,19 +1,19 @@
 from duckduckgo_search import DDGS
+from pydantic import BaseModel, Field
 import logging
 
 logger = logging.getLogger(__name__)
 
-def web_search(query: str) -> str:
+class SearchInput(BaseModel):
+    """Explicit JSON schema for the web_search tool."""
+    query: str = Field(..., description="The specific search string or keywords to query on the web. Keep it concise and specific (e.g., 'OpenAI latest model release date').")
+
+def web_search(input_data: SearchInput) -> str:
     """
     Searches the web for recent information, news, or facts about a topic.
     Use this tool when the draft requires up-to-date facts, statistics, or external context.
-    
-    Args:
-        query (str): The specific search string or keywords to query on the web. Keep it concise and specific (e.g., 'OpenAI latest model release date').
-        
-    Returns:
-        str: A formatted string containing the top search results, or guidance on how to recover if the search fails.
     """
+    query = input_data.query
     logger.info(f"Tool executed: web_search for query '{query}'")
     
     if not query or not isinstance(query, str):

@@ -1,16 +1,16 @@
 import re
+from pydantic import BaseModel, Field
 
-def analyze_hook_strength(hook: str) -> str:
+class HookInput(BaseModel):
+    """Explicit JSON schema for the analyze_hook_strength tool."""
+    hook: str = Field(..., description="The proposed opening line for the LinkedIn post. It should be 1-2 sentences maximum, provided as a plain text string.")
+
+def analyze_hook_strength(input_data: HookInput) -> str:
     """
     Analyzes the first line (hook) of a LinkedIn post using Vocalist's custom internal algorithm.
     Use this tool to test your opening line before finalizing the draft to ensure it will grab attention.
-    
-    Args:
-        hook (str): The proposed opening line for the LinkedIn post. It should be 1-2 sentences maximum, provided as a plain text string.
-        
-    Returns:
-        str: A formatted string containing the score (out of 100) and actionable feedback on how to improve the hook.
     """
+    hook = input_data.hook
     if not hook or not isinstance(hook, str):
         return "Error: You provided an invalid hook. You MUST pass a non-empty string representing your proposed opening line."
         
